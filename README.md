@@ -57,6 +57,16 @@ FastAPI auto-generates interactive docs:
 
 Invalid payloads are rejected with `422 Unprocessable Entity`; unknown employee IDs return `404 Not Found`.
 
+## Web UI (Streamlit)
+
+A Streamlit frontend for the API is included. With the API running:
+
+```bash
+streamlit run ui/app.py
+```
+
+Opens at `http://localhost:8501` — list, filter, add, edit, and delete employees. The API URL can be changed in the sidebar (default `http://localhost:8000`).
+
 ## Tests
 
 ```bash
@@ -71,6 +81,8 @@ app/
   main.py      # FastAPI app and routes
   models.py    # Pydantic models
   store.py     # In-memory employee storage
+ui/
+  app.py       # Streamlit frontend
 tests/
   test_employees.py
 requirements.txt
